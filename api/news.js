@@ -30,23 +30,21 @@ function readTag(xml, tag) {
 }
 
 function parseItems(xml) {
-  const entries = xml.match(/<(item|entry)(?:\s[^>]*)?>[\s\S]*?<\/\\1>/gi) || [];
+  const entries = xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) || [];
 
   return entries.map((entry) => {
     const title = readTag(entry, "title");
     const description = readTag(entry, "description") || readTag(entry, "summary") || readTag(entry, "content");
     const publishedAt = readTag(entry, "pubDate") || readTag(entry, "published") || readTag(entry, "updated");
     const source = readTag(entry, "source") || "Actualités cinéma";
-    const atomLink = entry.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\\/?\s*>/i);
-    const url = readTag(entry, "link") || (atomLink ? decodeEntities(atomLink[1]) : "");
+    const url = readTag(entry, "link");
     const imageMatch = entry.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*(?:url=["']([^"']+)["'])/i);
-    const imageInDescription = description.match(/<img[^>]+src=["']([^"']+)["']/i);
 
     return {
       title,
       description: description.replace(/<[^>]+>/g, "").slice(0, 260),
       url,
-      urlToImage: imageMatch?.[1] || imageInDescription?.[1] || "",
+      urlToImage: imageMatch?.[1] || "",
       publishedAt,
       source: { name: source },
     };
