@@ -18,6 +18,7 @@ import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
 import SearchPage from "./pages/SearchPage";
+import PersonalLibraryPage from "./pages/PersonalLibraryPage";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -63,6 +64,9 @@ export default function App() {
 
         {/* SEARCH */}
         <Route path="/search" element={<SearchPage />} />
+
+        {/* ESPACE PERSONNEL */}
+        <Route path="/ma-bobine" element={<PersonalLibraryPage />} />
 
         {/* 404 → HOME */}
         <Route path="*" element={<HomePage />} />
