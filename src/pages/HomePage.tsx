@@ -6,6 +6,7 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import MediaActions from "../components/MediaActions";
 
 type MediaItem = {
   id: number;
@@ -100,7 +101,7 @@ export default function HomePage() {
           <h1 className="hero-title">{heroTitle}</h1>
           <p className="hero-overview">{hero?.overview || "Explorez les films, les séries et les talents qui font vibrer le grand écran."}</p>
           <div className="hero-actions">
-            {hero && <button className="hero-btn" onClick={() => navigate(`/film/${hero.id}`)}>Découvrir le film <span>→</span></button>}
+            {hero && <><button className="hero-btn" onClick={() => navigate(`/film/${hero.id}`)}>Découvrir le film <span>→</span></button><MediaActions item={hero} kind="movie" /></> }
             <button className="hero-secondary-btn" onClick={() => navigate("/films")}>Explorer le catalogue</button>
           </div>
         </div>
@@ -126,7 +127,7 @@ export default function HomePage() {
               <SwiperSlide key={film.id}>
                 <div className="ranked-media">
                   <span className="rank-number">{String(index + 1).padStart(2, "0")}</span>
-                  <MediaCard item={film} onSelect={() => navigate(`/film/${film.id}`)} />
+                  <><MediaCard item={film} onSelect={() => navigate(`/film/${film.id}`)} /><MediaActions item={film} kind="movie" /></>
                 </div>
               </SwiperSlide>
             ))}
@@ -139,7 +140,7 @@ export default function HomePage() {
         <SectionHeading eyebrow="À NE PAS MANQUER" title="À la une" link="/films" />
         {loading ? <div className="media-skeleton-grid">{Array.from({ length: 6 }, (_, index) => <div className="media-skeleton" key={index} />)}</div> : (
           <div className="movies-grid modern-movies-grid">
-            {popularMovies.slice(0, 6).map((film) => <MediaCard key={film.id} item={film} onSelect={() => navigate(`/film/${film.id}`)} />)}
+            {popularMovies.slice(0, 6).map((film) => <div className="media-card-with-actions" key={film.id}><MediaCard item={film} onSelect={() => navigate(`/film/${film.id}`)} /><MediaActions item={film} kind="movie" /></div>)}
           </div>
         )}
       </section>
@@ -148,7 +149,7 @@ export default function HomePage() {
         <SectionHeading eyebrow="LES PLUS REGARDÉES" title="Séries tendances" link="/series" />
         {loading ? <div className="media-skeleton-grid">{Array.from({ length: 6 }, (_, index) => <div className="media-skeleton" key={index} />)}</div> : (
           <div className="movies-grid modern-movies-grid">
-            {trendingSeries.slice(0, 6).map((serie) => <MediaCard key={serie.id} item={serie} isSeries onSelect={() => navigate(`/serie/${serie.id}`)} />)}
+            {trendingSeries.slice(0, 6).map((serie) => <div className="media-card-with-actions" key={serie.id}><MediaCard item={serie} isSeries onSelect={() => navigate(`/serie/${serie.id}`)} /><MediaActions item={serie} kind="tv" /></div>)}
           </div>
         )}
       </section>
