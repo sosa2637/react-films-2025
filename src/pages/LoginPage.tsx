@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Ajoute ici la logique de connexion (appel API, redirection, etc.)
     console.log("Connexion avec", email, password);
