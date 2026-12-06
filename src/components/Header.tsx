@@ -4,6 +4,7 @@ import logo from "../image/logo.png";
 
 const links = [
   { to: "/films", label: "Films" },
+  { to: "/films-gratuits", label: "Films gratuits" },
   { to: "/ma-bobine", label: "Ma Bobine" },
   { to: "/series", label: "Séries" },
   { to: "/actors", label: "Acteurs" },
