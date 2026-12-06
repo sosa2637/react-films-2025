@@ -45,6 +45,7 @@ export default function FreeMoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeFilm, setActiveFilm] = useState<FreeFilm | null>(null);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -69,7 +70,7 @@ export default function FreeMoviesPage() {
     }
     loadFilms();
     return () => controller.abort();
-  }, [category, page, search]);
+  }, [category, page, search, retry]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -143,7 +144,7 @@ export default function FreeMoviesPage() {
           <div className="free-catalog-state free-catalog-error">
             <h3>Le catalogue est momentanément indisponible</h3>
             <p>{error}</p>
-            <button type="button" onClick={() => setPage((value) => value)}>Réessayer</button>
+            <button type="button" onClick={() => setRetry((value) => value + 1)}>Réessayer</button>
           </div>
         ) : films.length === 0 ? (
           <div className="free-catalog-state">
@@ -180,7 +181,7 @@ export default function FreeMoviesPage() {
             <div className="free-catalog-pagination">
               <button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)}>← Précédent</button>
               <span>Page {page}</span>
-              <button type="button" disabled={films.length < 36} onClick={() => setPage((value) => value + 1)}>Suivant →</button>
+              <button type="button" disabled={page * 36 >= totalResults} onClick={() => setPage((value) => value + 1)}>Suivant →</button>
             </div>
           </>
         )}
