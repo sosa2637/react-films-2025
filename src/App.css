@@ -1976,3 +1976,70 @@ html{scroll-behavior:smooth}button:focus-visible,a:focus-visible,input:focus-vis
   .cinema-detail-page, .trailer-modal, .trailer-dialog { animation: none; }
   .cinema-trailer-button, .cinema-seasons-button, .trailer-close { transition: none; }
 }
+
+
+/* ==========================================
+   LA BOBINE — FREE & LEGAL FILMS CATALOGUE
+========================================== */
+.free-catalog-page{min-height:80vh;background:#090b10;color:#f5f5f5;padding-bottom:76px}
+.free-catalog-hero{position:relative;isolation:isolate;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,8vw,100px) max(22px,calc((100vw - 1180px)/2));background:radial-gradient(ellipse at 80% 20%,rgba(219,174,75,.18),transparent 42%),linear-gradient(120deg,#171a21,#080a0e 70%)}
+.free-catalog-hero:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:9%;top:8%;border:1px solid rgba(236,195,105,.14);border-radius:50%;box-shadow:0 0 0 42px rgba(236,195,105,.025),0 0 0 84px rgba(236,195,105,.02)}
+.free-catalog-kicker{display:inline-block;color:#e7bd62;font-size:.68rem;font-weight:850;letter-spacing:.22em}
+.free-catalog-hero h1{max-width:780px;margin:18px 0 14px;color:#fff;font-size:clamp(2.7rem,7vw,5.8rem);font-weight:850;letter-spacing:-.065em;line-height:.98}
+.free-catalog-hero h1 em{color:#e7bd62;font-style:normal}
+.free-catalog-hero>p{max-width:620px;margin:0;color:rgba(255,255,255,.68);font-size:1.05rem;line-height:1.8}
+.free-catalog-hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.free-catalog-hero-meta span{padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.75);font-size:.72rem}
+.free-catalog-content{width:min(1180px,calc(100% - 40px));margin:0 auto;padding-top:58px}
+.free-catalog-toolbar{display:flex;align-items:end;justify-content:space-between;gap:22px}
+.free-catalog-toolbar h2{margin:8px 0 4px;color:#fff;font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.045em}
+.free-catalog-toolbar p{margin:0;color:#8f96a3;font-size:.82rem}
+.free-catalog-search{display:flex;width:min(360px,100%);height:48px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:#11151d;overflow:hidden}
+.free-catalog-search input{min-width:0;flex:1;padding:0 15px;border:0;outline:0;background:transparent;color:#fff;font:inherit}
+.free-catalog-search button{width:52px;border:0;background:#e7bd62;color:#17130a;font-size:1.5rem;cursor:pointer}
+.free-catalog-categories{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 30px}
+.free-catalog-categories button{padding:9px 14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.035);color:#aeb4bf;font:inherit;font-size:.78rem;cursor:pointer;transition:all .18s}
+.free-catalog-categories button:hover,.free-catalog-categories button.is-active{border-color:#e7bd62;background:rgba(231,189,98,.12);color:#f5d78f}
+.free-film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.free-film-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(145deg,#171b24,#10131a);transition:transform .22s,border-color .22s,box-shadow .22s}
+.free-film-card:hover{transform:translateY(-5px);border-color:rgba(231,189,98,.38);box-shadow:0 18px 42px rgba(0,0,0,.28)}
+.free-film-poster{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;border:0;background:#1c2029;cursor:pointer}
+.free-film-poster img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.free-film-card:hover .free-film-poster img{transform:scale(1.045)}
+.free-film-poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.free-film-play{position:absolute;z-index:1;top:50%;left:50%;display:grid;place-items:center;width:52px;height:52px;padding-left:3px;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;transform:translate(-50%,-50%);backdrop-filter:blur(8px)}
+.free-film-badge{position:absolute;z-index:2;left:12px;bottom:12px;padding:6px 9px;border:1px solid rgba(231,189,98,.38);border-radius:6px;background:rgba(12,14,18,.82);color:#f3d48a;font-size:.63rem;font-weight:800}
+.free-film-info{padding:16px}
+.free-film-meta{display:flex;gap:10px;color:#e7bd62;font-size:.68rem;font-weight:750}
+.free-film-info h3{margin:8px 0 4px;color:#fff;font-size:1.12rem;line-height:1.35}
+.free-film-creator{margin:0 0 8px;color:#aeb4bf;font-size:.75rem}
+.free-film-description{display:-webkit-box;min-height:58px;margin:8px 0 14px;overflow:hidden;color:#9299a6;font-size:.78rem;line-height:1.55;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.free-film-links{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.free-film-links button{padding:8px 10px;border:0;border-radius:7px;background:#e7bd62;color:#17130a;font:inherit;font-size:.72rem;font-weight:850;cursor:pointer}
+.free-film-links button span{margin-left:5px}
+.free-film-links a,.free-catalog-rights a{color:#e7bd62;font-size:.7rem;text-decoration:none}
+.free-film-links a:hover,.free-catalog-rights a:hover{text-decoration:underline}
+.free-catalog-state{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#9ca3af}
+.free-catalog-state h3{margin:0;color:#fff;font-size:1.2rem}
+.free-catalog-state p{margin:0}
+.free-catalog-state button{margin-top:6px;padding:9px 14px;border:1px solid rgba(231,189,98,.5);border-radius:8px;background:rgba(231,189,98,.1);color:#f3d48a;cursor:pointer}
+.free-catalog-spinner{width:34px;height:34px;border:3px solid rgba(255,255,255,.14);border-top-color:#e7bd62;border-radius:50%;animation:freeCatalogSpin .8s linear infinite}
+@keyframes freeCatalogSpin{to{transform:rotate(360deg)}}
+.free-catalog-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0;color:#aeb4bf;font-size:.8rem}
+.free-catalog-pagination button{padding:9px 13px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:#151922;color:#fff;cursor:pointer}
+.free-catalog-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.free-catalog-rights{margin-top:46px;padding:20px 22px;border:1px solid rgba(231,189,98,.2);border-radius:12px;background:rgba(231,189,98,.045)}
+.free-catalog-rights strong{color:#f1d18a;font-size:.85rem}
+.free-catalog-rights p{max-width:920px;margin:8px 0;color:#aeb4bf;font-size:.76rem;line-height:1.7}
+.free-film-modal{position:fixed;z-index:4000;inset:0;display:grid;place-items:center;padding:clamp(12px,4vw,48px);background:rgba(0,0,0,.9);backdrop-filter:blur(16px)}
+.free-film-dialog{width:min(1100px,100%);overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:#11141b;box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.free-film-dialog>header,.free-film-dialog>footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 21px}
+.free-film-dialog header h2{margin:5px 0 0;color:#fff;font-size:1.1rem}
+.free-film-dialog header button{width:40px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:1.7rem;cursor:pointer}
+.free-film-player{width:100%;aspect-ratio:16/9;background:#000}
+.free-film-player iframe{display:block;width:100%;height:100%;border:0}
+.free-film-dialog>footer{flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);color:#aeb4bf;font-size:.72rem}
+.free-film-dialog>footer a{color:#e7bd62;text-decoration:none}
+@media(max-width:900px){.free-film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.free-catalog-hero{min-height:320px;padding:52px 22px}.free-catalog-content{width:calc(100% - 28px);padding-top:38px}.free-catalog-toolbar{align-items:stretch;flex-direction:column}.free-catalog-search{width:100%}.free-film-grid{grid-template-columns:1fr}.free-film-description{min-height:0}.free-catalog-categories{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.free-catalog-categories button{flex:0 0 auto}.free-film-dialog>header,.free-film-dialog>footer{padding:13px}.free-film-dialog>footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.free-film-card,.free-film-poster img{transition:none}.free-catalog-spinner{animation:none}}
