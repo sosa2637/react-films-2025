@@ -80,10 +80,14 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Catégorie inconnue." });
   }
 
-  const clauses = ["mediatype:movies", `(${LICENSE_QUERY})`, CATEGORIES[category]];
+  const clauses = ["mediatype:movies", "AND", `(${LICENSE_QUERY})`];
+  if (CATEGORIES[category]) clauses.push(CATEGORIES[category]);
   if (search) {
-    const safeSearch = search.replace(/[+\-!(){}\[\]^"~*?:\\/]/g, " ").replace(/\s+/g, " ").trim();
-    if (safeSearch) clauses.push(`AND (${safeSearch.split(" ").map((word) => `title:${word} OR subject:${word}`).join(" AND ")})`);
+    const safeSearch = search.replace(/[+\\-!(){}\\[\\]^"~*?:\\\\/]/g, " ").replace(/\\s+/g, " ").trim();
+    if (safeSearch) {
+      const terms = safeSearch.split(" ").map((word) => `(title:${word} OR subject:${word})`);
+      clauses.push(`AND (${terms.join(" AND ")})`);
+    }
   }
 
   const url = new URL(`${ARCHIVE_API}/advancedsearch.php`);
