@@ -13,7 +13,7 @@ function LibrarySection({ title, eyebrow, items, empty, collection }: {
   collection: "favorites" | "watchlist" | "history";
 }) {
   if (items.length === 0) {
-    return <section className="library-section"><div className="library-section-heading"><span>{eyebrow}</span><h2>{title}</h2></div><p className="library-empty">{empty}</p></section>;
+    return <section className="library-section">{title && <div className="library-section-heading"><span>{eyebrow}</span><h2>{title}</h2></div>}<p className="library-empty">{empty}</p></section>;
   }
 
   return (
