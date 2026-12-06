@@ -1,65 +1,95 @@
-// src/components/Header.tsx
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import logo from "../image/logo.png";
+
+const links = [
+  { to: "/films", label: "Films" },
+  { to: "/series", label: "Séries" },
+  { to: "/actors", label: "Acteurs" },
+  { to: "/actualites", label: "Actualités" },
+  { to: "/about", label: "À propos" },
+  { to: "/contact", label: "Contact" },
+];
 
 export default function Header() {
   const [searchTerm, setSearchTerm] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    try {
+      return localStorage.getItem("theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
   const navigate = useNavigate();
+  const location = useLocation();
 
-  // Theme management
-  const [theme, setTheme] = useState<string>(
-    (localStorage.getItem("theme") as string) || "dark"
-  );
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Le thème reste fonctionnel même si le stockage est indisponible.
+    }
   }, [theme]);
-  function toggleTheme() {
-    setTheme((t) => (t === "dark" ? "light" : "dark"));
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = searchTerm.trim();
+    if (!query) return;
+    navigate(`/search?query=${encodeURIComponent(query)}`);
+    setSearchTerm("");
   }
 
-  function handleSearch(e?: React.FormEvent) {
-    e?.preventDefault();
-    if (!searchTerm.trim()) return;
-    navigate(`/search?query=${encodeURIComponent(searchTerm)}`);
-    setSearchTerm("");
-    setMenuOpen(false);
+  function toggleTheme() {
+    setTheme((current) => current === "dark" ? "light" : "dark");
   }
 
   return (
-    <header className="header-bar" role="banner">
+    <header className="header-bar">
       <div className="header-bar-left">
-        <Link to="/" aria-label="Accueil">
+        <Link to="/" aria-label="La Bobine — accueil" className="brand-link">
           <img src={logo} alt="La Bobine" className="header-logo" />
+          <span className="brand-wordmark">LA <strong>BOBINE</strong></span>
         </Link>
       </div>
 
       <button
-        aria-label="Ouvrir le menu"
+        type="button"
         className={`burger ${menuOpen ? "open" : ""}`}
-        onClick={() => setMenuOpen((s) => !s)}
+        aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
       >
-        ☰
+        <span />
+        <span />
+        <span />
       </button>
 
-      <nav className="header-bar-center" role="navigation" aria-label="Main">
-        <Link to="/films" className="menu-btn">FILMS</Link>
-        <Link to="/series" className="menu-btn">SÉRIES</Link>
-        <Link to="/actors" className="menu-btn">ACTEURS</Link>
-        <Link to="/actualites" className="menu-btn">ACTUALITÉS</Link>
-        <Link to="/about" className="menu-btn">A PROPOS</Link>
-        <Link to="/contact" className="menu-btn">CONTACT</Link>
-
-        <button
-          className="theme-toggle"
-          onClick={toggleTheme}
-          aria-label="Basculer le thème"
-          title="Basculer thème"
-        >
-          {theme === "dark" ? "🌙" : "☀️"}
-        </button>
+      <nav className="header-bar-center" aria-label="Navigation principale">
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            className={({ isActive }) => `menu-btn${isActive ? " active" : ""}`}
+          >
+            {link.label}
+          </NavLink>
+        ))}
       </nav>
 
       <div className="header-bar-right">
@@ -67,35 +97,56 @@ export default function Header() {
           <input
             className="search-bar"
             type="search"
-            placeholder="Rechercher..."
-            aria-label="Recherche"
+            placeholder="Rechercher un film..."
+            aria-label="Rechercher un film ou une série"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(event) => setSearchTerm(event.target.value)}
           />
           <button className="search-submit" type="submit" aria-label="Lancer la recherche">
-            🔎
+            <span aria-hidden="true">⌕</span>
           </button>
         </form>
-
-        <Link to="/login" className="header-login">
-          <span role="img" aria-label="Utilisateur">👤</span> S'IDENTIFIER
-        </Link>
+        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label="Changer de thème">
+          {theme === "dark" ? "☀" : "☾"}
+        </button>
+        <Link to="/login" className="header-login">Connexion</Link>
       </div>
 
-      {menuOpen && (
-        <div className="mobile-menu" role="dialog" aria-label="Menu mobile">
-          <Link to="/films" onClick={() => setMenuOpen(false)}>FILMS</Link>
-          <Link to="/series" onClick={() => setMenuOpen(false)}>SÉRIES</Link>
-          <Link to="/actors" onClick={() => setMenuOpen(false)}>ACTEURS</Link>
-          <Link to="/actualites" onClick={() => setMenuOpen(false)}>ACTUALITÉS</Link>
-          <Link to="/about" onClick={() => setMenuOpen(false)}>A PROPOS</Link>
-          <Link to="/contact" onClick={() => setMenuOpen(false)}>CONTACT</Link>
-
-          <button className="theme-toggle mobile" onClick={() => { toggleTheme(); setMenuOpen(false); }}>
-            {theme === "dark" ? "🌙" : "☀️"}
+      <div
+        id="mobile-navigation"
+        className={`mobile-menu ${menuOpen ? "is-open" : ""}`}
+        aria-hidden={!menuOpen}
+      >
+        <form className="header-search-form mobile-search" onSubmit={handleSearch} role="search">
+          <input
+            className="search-bar"
+            type="search"
+            placeholder="Rechercher..."
+            aria-label="Rechercher un film ou une série"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            tabIndex={menuOpen ? 0 : -1}
+          />
+          <button className="search-submit" type="submit" aria-label="Lancer la recherche" tabIndex={menuOpen ? 0 : -1}>⌕</button>
+        </form>
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            tabIndex={menuOpen ? 0 : -1}
+            className={({ isActive }) => `mobile-menu-link${isActive ? " active" : ""}`}
+          >
+            {link.label}
+          </NavLink>
+        ))}
+        <div className="mobile-menu-actions">
+          <button className="theme-toggle" type="button" onClick={toggleTheme} tabIndex={menuOpen ? 0 : -1}>
+            {theme === "dark" ? "☀ Mode clair" : "☾ Mode sombre"}
           </button>
+          <Link to="/login" className="header-login" tabIndex={menuOpen ? 0 : -1}>Connexion</Link>
         </div>
-      )}
+      </div>
+      {menuOpen && <button className="mobile-menu-backdrop" aria-label="Fermer le menu" onClick={() => setMenuOpen(false)} />}
     </header>
   );
 }
