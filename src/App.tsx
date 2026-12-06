@@ -19,6 +19,7 @@ import ContactPage from "./pages/ContactPage";
 import LoginPage from "./pages/LoginPage";
 import SearchPage from "./pages/SearchPage";
 import PersonalLibraryPage from "./pages/PersonalLibraryPage";
+import FreeMoviesPage from "./pages/FreeMoviesPage";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -35,6 +36,7 @@ export default function App() {
 
         {/* FILMS */}
         <Route path="/films" element={<FilmsPage />} />
+        <Route path="/films-gratuits" element={<FreeMoviesPage />} />
         <Route path="/film/:id" element={<FilmDetailPage />} />
 
         {/* SERIES */}
