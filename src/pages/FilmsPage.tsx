@@ -1,5 +1,5 @@
 // src/pages/FilmsPage.tsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import GenreFilter from "../components/GenreFilter";
 
