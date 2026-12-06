@@ -1,55 +1,20 @@
-import cam from "../assets/cam.png";
-import clap from "../assets/clap.png";
-import thread from "../assets/thread.png";
+import { Link } from "react-router-dom";
+import logo from "../image/logo.png";
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-top">
-
-        <div className="footer-left">
-          <img src={clap} className="clap" alt="Clap" width="155" height="140" />
-          <img src={thread} className="thread" alt="Thread" width="138" height="100" />
+    <footer className="footer footer-modern">
+      <div className="footer-main">
+        <div className="footer-brand">
+          <Link to="/" className="footer-brand-link" aria-label="La Bobine, accueil"><img src={logo} alt="" /><span>LA <strong>BOBINE</strong></span></Link>
+          <p>Le plaisir de découvrir, explorer et partager le cinéma. Votre prochaine histoire commence ici.</p>
+          <span className="footer-brand-tag">LE CINÉMA EN UN SEUL ENDROIT</span>
         </div>
-
-        <div className="footer-links">
-          <ul className="footer-links-top">
-            <li><a href="#">Conditions d'utilisation</a></li>
-            <li><a href="#">Politique de confidentialité</a></li>
-            <li><a href="#">Index du site</a></li>
-            <li><a href="#">Aide</a></li>
-          </ul>
-
-          <ul className="footer-links-bottom">
-            <li><a href="#">Salle de presse</a></li>
-            <li><a href="#">Annonces</a></li>
-            <li><a href="#">Emplois</a></li>
-          </ul>
-        </div>
-
-        <div className="footer-right">
-          <img src={cam} alt="Caméra" width="205" height="170" />
-        </div>
-
+        <div className="footer-column"><h3>Explorer</h3><Link to="/films">Films</Link><Link to="/films-gratuits">Films gratuits</Link><Link to="/series">Séries</Link><Link to="/actors">Acteurs</Link></div>
+        <div className="footer-column"><h3>La Bobine</h3><Link to="/actualites">Actualités</Link><Link to="/ma-bobine">Ma Bobine</Link><Link to="/about">À propos</Link><Link to="/contact">Contact</Link></div>
+        <div className="footer-column footer-contact-column"><h3>Une question ?</h3><p>Nous sommes à l’écoute de vos idées et suggestions.</p><a href="mailto:infoLB@gmail.com">infoLB@gmail.com ↗</a><a href="tel:+14183232342">+1 (418) 323-2342</a><Link className="footer-contact-cta" to="/contact">Nous écrire <span>→</span></Link></div>
       </div>
-
-      <div className="footer-bottom">
-        <div className="footer-left-bottom">
-          <p>© 2025 La Bobine. Tous droits réservés.</p>
-        </div>
-
-        <div className="footer-socials">
-          <a href="#" className="social-link"><i className="fa-brands fa-square-facebook"></i></a>
-          <a href="#" className="social-link"><i className="fa-brands fa-linkedin"></i></a>
-          <a href="#" className="social-link"><i className="fa-brands fa-instagram"></i></a>
-          <a href="#" className="social-link"><i className="fa-brands fa-youtube"></i></a>
-        </div>
-
-        <div className="footer-contact">
-          <p>Email : <a href="mailto:infoLB@gmail.com">infoLB@gmail.com</a></p>
-          <p>Téléphone : +1 (418) 323-2342</p>
-        </div>
-      </div>
+      <div className="footer-bottom footer-bottom-modern"><span>© {new Date().getFullYear()} La Bobine. Tous droits réservés.</span><div><Link to="/about">Crédits & sources</Link><Link to="/contact">Nous contacter</Link></div><span className="footer-tmdb-note">Données cinéma : TMDb · Archives : Internet Archive</span></div>
     </footer>
   );
 }
