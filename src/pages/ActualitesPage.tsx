@@ -1,5 +1,5 @@
 // src/pages/ActualitesPage.tsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Article = {
   title: string;
