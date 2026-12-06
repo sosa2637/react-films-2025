@@ -1,5 +1,6 @@
 // src/hooks/useInView.ts
-import { useEffect, useRef, MutableRefObject } from "react";
+import { useEffect, useRef } from "react";
+import type { MutableRefObject } from "react";
 
 export function useInView<T extends HTMLElement>(options?: IntersectionObserverInit) {
   const ref = useRef<T | null>(null);
