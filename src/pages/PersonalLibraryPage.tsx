@@ -18,7 +18,7 @@ function LibrarySection({ title, eyebrow, items, empty, collection }: {
 
   return (
     <section className="library-section">
-      <div className="library-section-heading"><span>{eyebrow}</span><h2>{title}</h2><small>{items.length} titre{items.length > 1 ? "s" : ""}</small></div>
+      {title && <div className="library-section-heading"><span>{eyebrow}</span><h2>{title}</h2><small>{items.length} titre{items.length > 1 ? "s" : ""}</small></div>}
       <div className="library-grid">
         {items.map((item) => (
           <article className="library-card" key={`${item.kind}-${item.id}`}>
