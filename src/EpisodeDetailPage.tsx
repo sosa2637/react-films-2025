@@ -1,5 +1,5 @@
 // src/pages/EpisodeDetailPage.tsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 const apiKey = import.meta.env.VITE_TMDB_API_KEY;
 
