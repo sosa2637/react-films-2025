@@ -11,7 +11,8 @@ const CATEGORY_QUERIES = {
 const FEED_BASE = "https://news.google.com/rss/search";
 
 function decodeEntities(value = "") {
-  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  return value
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
@@ -20,10 +21,10 @@ function decodeEntities(value = "") {
 function extractTag(xml, tag) {
   const pattern = new RegExp("<(?:[\\w.-]+:)?" + tag + "(?:\\s[^>]*)?\\s*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?" + tag + "\\s*>", "i");
   const match = xml.match(pattern);
-  return match ? decodeEntities(match[1].replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ")).trim() : "";
+  return match ? decodeEntities(match[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")).trim() : "";
 }
 function parseItems(xml) {
-  const entries = xml.match(/<(?:item|entry)(?:\\s[^>]*)?>[\\s\\S]*?<\\/(?:item|entry)>/gi) || [];
+  const entries = xml.match(/<item\b[^>]*>[\s\S]*?<\/item>/gi) || [];
   return entries.map((entry) => {
     const title = extractTag(entry, "title");
     const description = extractTag(entry, "description") || extractTag(entry, "summary") || extractTag(entry, "content");
@@ -44,7 +45,9 @@ export default async function handler(req, res) {
   if (!query) return res.status(400).json({ error: "Catégorie inconnue." });
   const rssUrl = new URL(FEED_BASE);
   rssUrl.searchParams.set("q", "(" + query + ") when:30d");
-  rssUrl.searchParams.set("hl", "fr"); rssUrl.searchParams.set("gl", "CA"); rssUrl.searchParams.set("ceid", "CA:fr");
+  rssUrl.searchParams.set("hl", "fr");
+  rssUrl.searchParams.set("gl", "CA");
+  rssUrl.searchParams.set("ceid", "CA:fr");
   try {
     const response = await fetch(rssUrl, { headers: { "User-Agent": "Mozilla/5.0 (compatible; LaBobine/1.0)" }, signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error("Flux RSS indisponible: " + response.status);
