@@ -10,6 +10,11 @@ type Article = {
   source?: { name: string };
 };
 
+type NewsResponse = {
+  articles: Article[];
+  totalResults: number;
+};
+
 const CATEGORIES = [
   { key: "cinema", label: "Toutes" },
   { key: "actors", label: "Acteurs" },
@@ -21,58 +26,67 @@ const CATEGORIES = [
   { key: "netflix", label: "Netflix" },
 ];
 
-export default function ActualitesPage() {
-  const NEWS_API_KEY = import.meta.env.VITE_NEWS_API_KEY;
+const PAGE_SIZE = 9;
 
+export default function ActualitesPage() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [category, setCategory] = useState("cinema");
   const [page, setPage] = useState(1);
-
+  const [totalResults, setTotalResults] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // 🔥 Fonction pour charger les news
-  const fetchNews = async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const res = await fetch(
-        `https://newsapi.org/v2/everything?q=${encodeURIComponent(
-          category
-        )}&language=fr&pageSize=9&page=${page}&apiKey=${NEWS_API_KEY}`
-      );
-
-      if (!res.ok) throw new Error("Erreur API NewsAPI");
-
-      const data = await res.json();
-      setArticles(data.articles);
-    } catch (e) {
-      setError("Impossible de charger les actualités.");
-    }
-    setLoading(false);
-  };
-
   useEffect(() => {
-    fetchNews();
+    const controller = new AbortController();
+
+    async function loadNews() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const params = new URLSearchParams({
+          category,
+          page: String(page),
+        });
+        const response = await fetch(`/api/news?${params.toString()}`, {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Impossible de récupérer les actualités.");
+        }
+
+        const data: NewsResponse = await response.json();
+        setArticles(data.articles || []);
+        setTotalResults(data.totalResults || 0);
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+        setArticles([]);
+        setTotalResults(0);
+        setError("Impossible de charger les actualités pour le moment. Réessaie dans quelques instants.");
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+
+    loadNews();
+    return () => controller.abort();
   }, [category, page]);
+
+  const hasNextPage = page * PAGE_SIZE < totalResults;
 
   return (
     <div className="news-page">
-
       <h1 className="news-title">📰 Actualités Cinéma</h1>
 
-      {/* ------- CATEGORIES ------- */}
       <div className="news-categories">
         {CATEGORIES.map((cat) => (
           <button
             key={cat.key}
-            className={`news-category-btn ${
-              category === cat.key ? "active" : ""
-            }`}
+            className={`news-category-btn ${category === cat.key ? "active" : ""}`}
             onClick={() => {
               setCategory(cat.key);
-              setPage(1); // reset pagination
+              setPage(1);
             }}
           >
             {cat.label}
@@ -80,29 +94,38 @@ export default function ActualitesPage() {
         ))}
       </div>
 
-      {/* ------- CONTENU ------- */}
-      {loading && <p>Chargement...</p>}
-      {error && <p>{error}</p>}
+      {loading && <p>Chargement des actualités...</p>}
+      {error && <p role="alert">{error}</p>}
+      {!loading && !error && articles.length === 0 && (
+        <p>Aucune actualité disponible dans cette catégorie pour le moment.</p>
+      )}
 
       <div className="news-grid">
-        {articles.map((a, idx) => (
-          <div key={idx} className="news-card">
-            <img
-              src={
-                a.urlToImage ||
-                "https://via.placeholder.com/400x250?text=Pas+d'image"
-              }
-              alt={a.title}
-              className="news-img"
-            />
+        {articles.map((article) => (
+          <article key={article.url} className="news-card">
+            {article.urlToImage && (
+              <img
+                src={article.urlToImage}
+                alt=""
+                className="news-img"
+                loading="lazy"
+              />
+            )}
             <div className="news-content">
-              <h2>{a.title}</h2>
-              <p>{a.description}</p>
-              <small>{a.source?.name}</small> <br />
-              <small>{new Date(a.publishedAt ?? "").toLocaleDateString()}</small>
-
+              <h2>{article.title}</h2>
+              {article.description && <p>{article.description}</p>}
+              <small>{article.source?.name || "Source média"}</small>
+              {article.publishedAt && (
+                <>
+                  {" "}
+                  <br />
+                  <small>
+                    {new Date(article.publishedAt).toLocaleDateString("fr-FR")}
+                  </small>
+                </>
+              )}
               <a
-                href={a.url}
+                href={article.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="news-link"
@@ -110,22 +133,21 @@ export default function ActualitesPage() {
                 Lire la suite →
               </a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
 
-      {/* ------- PAGINATION ------- */}
       <div className="news-pagination">
-        <button
-          disabled={page === 1}
-          onClick={() => setPage((p) => p - 1)}
-        >
+        <button disabled={page === 1 || loading} onClick={() => setPage((p) => p - 1)}>
           ← Précédent
         </button>
-
         <span>Page {page}</span>
-
-        <button onClick={() => setPage((p) => p + 1)}>Suivant →</button>
+        <button
+          disabled={!hasNextPage || loading}
+          onClick={() => setPage((p) => p + 1)}
+        >
+          Suivant →
+        </button>
       </div>
     </div>
   );
