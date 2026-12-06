@@ -25,21 +25,21 @@ function decodeEntities(value = "") {
 
 function readTag(xml, tag) {
   const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = xml.match(new RegExp(`<(?:[\\w.-]+:)?${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?${escaped}\\s*>`, "i"));
-  return match ? decodeEntities(match[1]).replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim() : "";
+  const match = xml.match(new RegExp(`<(?:[\\w.-]+:)?${escaped}(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\\w.-]+:)?${escaped}\\s*>`, "i"));
+  return match ? decodeEntities(match[1]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
 }
 
 function parseItems(xml) {
-  const entries = xml.match(/<(item|entry)(?:\\s[^>]*)?>[\\s\\S]*?<\\/\\1>/gi) || [];
+  const entries = xml.match(/<(item|entry)(?:\s[^>]*)?>[\s\S]*?<\/\\1>/gi) || [];
 
   return entries.map((entry) => {
     const title = readTag(entry, "title");
     const description = readTag(entry, "description") || readTag(entry, "summary") || readTag(entry, "content");
     const publishedAt = readTag(entry, "pubDate") || readTag(entry, "published") || readTag(entry, "updated");
     const source = readTag(entry, "source") || "Actualités cinéma";
-    const atomLink = entry.match(/<link\\b[^>]*href=["']([^"']+)["'][^>]*\\/?\s*>/i);
+    const atomLink = entry.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\\/?\s*>/i);
     const url = readTag(entry, "link") || (atomLink ? decodeEntities(atomLink[1]) : "");
-    const imageMatch = entry.match(/<(?:media:content|media:thumbnail|enclosure)\\b[^>]*(?:url=["']([^"']+)["'])/i);
+    const imageMatch = entry.match(/<(?:media:content|media:thumbnail|enclosure)\b[^>]*(?:url=["']([^"']+)["'])/i);
     const imageInDescription = description.match(/<img[^>]+src=["']([^"']+)["']/i);
 
     return {
