@@ -20,7 +20,7 @@ export default function SaisonsPage() {
       <h1 className="season-title">{serie.name}</h1>
 
       <div className="season-grid">
-        {serie.seasons.map((s) => (
+        {serie.seasons.map((s: any) => (
           <Link
             to={`/serie/${id}/saison/${s.season_number}`}
             key={s.id}
