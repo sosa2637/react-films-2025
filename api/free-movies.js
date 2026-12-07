@@ -39,7 +39,7 @@ function cleanText(value = "") {
 function isReusableLicense(url = "") {
   const value = String(url).toLowerCase();
   if (!value) return false;
-  if (value.includes("publicdomain/mark") || value.includes("publicdomain/zero")) return true;
+  if (/creativecommons\\.org\\/(licenses\\/publicdomain|publicdomain\\/(mark|zero))(\\/|$)/.test(value)) return true;
   return /creativecommons\.org\/licenses\/(by|by-sa)\/(1\.0|2\.0|2\.5|3\.0|4\.0)(\/|$)/.test(value);
 }
 
