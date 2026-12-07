@@ -83,7 +83,7 @@ export default async function handler(req, res) {
   const clauses = ["mediatype:movies", "AND", `(${LICENSE_QUERY})`];
   if (CATEGORIES[category]) clauses.push(CATEGORIES[category]);
   if (search) {
-    const safeSearch = search.replace(/[+\-!(){}\[\]^"~*?:\\/]/g, " ").replace(/\s+/g, " ").trim();
+    const safeSearch = search.replace(/[^\p{L}\p{N}\s']/gu, " ").replace(/\s+/g, " ").trim();
     if (safeSearch) {
       const terms = safeSearch.split(" ").map((word) => `(title:${word} OR subject:${word})`);
       clauses.push(`AND (${terms.join(" AND ")})`);
