@@ -1,3 +1,6 @@
+import { doc, setDoc } from "firebase/firestore";
+import { auth, db } from "../lib/firebase";
+
 export type MediaKind = "movie" | "tv";
 export type LibraryCollection = "favorites" | "watchlist";
 
@@ -53,12 +56,26 @@ function writeLibrary(library: LibrarySnapshot) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(library));
     window.dispatchEvent(new Event(CHANGE_EVENT));
   } catch {
-    // Le catalogue reste utilisable si le stockage du navigateur est indisponible.
+    // Le stockage local est facultatif : Firestore reste la source synchronisée.
+  }
+
+  const currentUser = auth.currentUser;
+  if (currentUser) {
+    void setDoc(doc(db, "users", currentUser.uid, "library", "snapshot"), {
+      ...library,
+      updatedAt: Date.now(),
+    }).catch((error) => {
+      console.error("Impossible de synchroniser la bibliothèque avec Firestore :", error);
+    });
   }
 }
 
 export function getLibrarySnapshot() {
   return readLibrary();
+}
+
+export function replaceLibrarySnapshot(library: LibrarySnapshot) {
+  writeLibrary(library);
 }
 
 export function toMediaRecord(item: MediaInput, kind: MediaKind): MediaRecord {
