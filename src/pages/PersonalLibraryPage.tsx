@@ -65,7 +65,7 @@ export default function PersonalLibraryPage() {
         {library.history.length > 0 && <button type="button" onClick={clearHistory}>Effacer l’historique</button>}
       </div>
       <LibrarySection title="" eyebrow="" items={library.history} empty="Les titres que vous marquez comme vus apparaîtront ici." collection="history" />
-      <p className="library-privacy-note">Votre collection est enregistrée uniquement dans ce navigateur. Elle ne se synchronise pas entre plusieurs appareils.</p>
+      <p className="library-privacy-note">Votre collection est associée à votre compte et synchronisée avec vos appareils lorsque vous êtes connecté.</p>
     </main>
   );
 }
