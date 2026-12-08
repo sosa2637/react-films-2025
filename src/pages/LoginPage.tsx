@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { getAuthErrorMessage } from "../utils/authErrors";
@@ -13,10 +13,9 @@ export default function LoginPage() {
   const location = useLocation();
   const destination = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || "/ma-bobine";
 
-  if (user) {
-    navigate("/ma-bobine", { replace: true });
-    return null;
-  }
+  useEffect(() => {
+    if (user) navigate(destination, { replace: true });
+  }, [user, destination, navigate]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
