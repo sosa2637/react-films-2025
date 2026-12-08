@@ -75,7 +75,12 @@ export function getLibrarySnapshot() {
 }
 
 export function replaceLibrarySnapshot(library: LibrarySnapshot) {
-  writeLibrary(library);
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(library));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  } catch {
+    // La copie locale sert uniquement de cache.
+  }
 }
 
 export function toMediaRecord(item: MediaInput, kind: MediaKind): MediaRecord {
