@@ -45,6 +45,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     async logout() {
       await signOut(auth);
+      // Évite qu'un autre compte connecté sur le même navigateur récupère le cache local.
+      try { window.localStorage.removeItem("la-bobine:personal-library"); } catch { /* stockage facultatif */ }
     },
     async resetPassword(email) {
       await sendPasswordResetEmail(auth, email.trim());
