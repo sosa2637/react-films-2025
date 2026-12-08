@@ -67,7 +67,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Catégorie inconnue." });
   }
 
-  const clauses = ["mediatype:movies", "AND", `(${LICENSE_QUERY})`];
+  const clauses = ["mediatype:movies"];
   if (CATEGORIES[category]) clauses.push(CATEGORIES[category]);
   if (search) {
     const safeSearch = search.replace(/[^\p{L}\p{N}\s']/gu, " ").replace(/\s+/g, " ").trim();
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
         });
         if (!metadataResponse.ok) return null;
         const metadata = await metadataResponse.json();
-        const licenseUrl = metadata.metadata?.licenseurl || doc.licenseurl;
+        const licenseUrl = getFirst(metadata.metadata?.licenseurl) || getFirst(doc.licenseurl) || "";
         if (!isReusableLicense(licenseUrl)) return null;
         const videoFile = pickPlayableFile(metadata.files);
         if (!videoFile) return null;
