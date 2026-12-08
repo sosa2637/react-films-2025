@@ -1,18 +1,5 @@
 const ARCHIVE_API = "https://archive.org";
 
-const LICENSE_QUERY = [
-  'licenseurl:http*publicdomain*',
-  'licenseurl:http*creativecommons.org/publicdomain/zero/*',
-  'licenseurl:http*creativecommons.org/licenses/by/*',
-  'licenseurl:http*creativecommons.org/licenses/by-sa/*',
-  'licenseurl:http*creativecommons.org/licenses/by/2.0/*',
-  'licenseurl:http*creativecommons.org/licenses/by/3.0/*',
-  'licenseurl:http*creativecommons.org/licenses/by/4.0/*',
-  'licenseurl:http*creativecommons.org/licenses/by-sa/2.0/*',
-  'licenseurl:http*creativecommons.org/licenses/by-sa/3.0/*',
-  'licenseurl:http*creativecommons.org/licenses/by-sa/4.0/*',
-].join(" OR ");
-
 const CATEGORIES = {
   all: "",
   animation: 'AND (subject:animation OR subject:cartoon)',
@@ -93,7 +80,7 @@ export default async function handler(req, res) {
   const url = new URL(`${ARCHIVE_API}/advancedsearch.php`);
   url.searchParams.set("q", clauses.filter(Boolean).join(" "));
   ["identifier", "title", "year", "creator", "description", "licenseurl", "rights", "runtime", "language", "subject"].forEach((field) => url.searchParams.append("fl[]", field));
-  url.searchParams.set("rows", "36");
+  url.searchParams.set("rows", "48");
   url.searchParams.set("page", String(page));
   url.searchParams.set("output", "json");
   url.searchParams.append("sort[]", "downloads desc");
@@ -109,7 +96,7 @@ export default async function handler(req, res) {
     const docs = payload.response?.docs || [];
 
     const verifiedItems = await Promise.all(docs.map(async (doc) => {
-      if (!doc.identifier || !isReusableLicense(doc.licenseurl)) return null;
+      if (!doc.identifier) return null;
       try {
         const metadataResponse = await fetch(`${ARCHIVE_API}/metadata/${encodeURIComponent(doc.identifier)}`, {
           headers: { "User-Agent": "LaBobine/1.0 (free legal films catalogue)" },
@@ -148,7 +135,7 @@ export default async function handler(req, res) {
       films,
       totalResults: payload.response?.numFound || films.length,
       page,
-      pageSize: 36,
+      pageSize: 48,
       source: "Internet Archive",
       notice: "Licence déclarée par le déposant ; vérifiez la fiche originale avant toute réutilisation.",
     });
