@@ -42,6 +42,7 @@ export default function FreeMoviesPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [totalResults, setTotalResults] = useState(0);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeFilm, setActiveFilm] = useState<FreeFilm | null>(null);
@@ -60,9 +61,11 @@ export default function FreeMoviesPage() {
         if (!response.ok) throw new Error(data.error || "Impossible de charger le catalogue.");
         setFilms(data.films || []);
         setTotalResults(Number(data.totalResults || 0));
+        setHasMore(Boolean(data.hasMore));
       } catch (err) {
         if (err instanceof Error && err.name === "AbortError") return;
         setFilms([]);
+        setHasMore(false);
         setError(err instanceof Error ? err.message : "Une erreur est survenue.");
       } finally {
         if (!controller.signal.aborted) setLoading(false);
@@ -107,7 +110,7 @@ export default function FreeMoviesPage() {
           <div>
             <span className="free-catalog-kicker">À DÉCOUVRIR</span>
             <h2>Le catalogue libre</h2>
-            <p>{totalResults.toLocaleString("fr-FR")} résultat(s) dans les archives</p>
+            <p>{totalResults.toLocaleString("fr-FR")} film(s) vérifié(s) sur cette page</p>
           </div>
           <form className="free-catalog-search" onSubmit={handleSearch} role="search">
             <input
@@ -158,7 +161,7 @@ export default function FreeMoviesPage() {
               {films.map((film) => (
                 <article className="free-film-card" key={film.id}>
                   <button className="free-film-poster" type="button" onClick={() => setActiveFilm(film)} aria-label={`Lire ${film.title}`}>
-                    <img src={film.thumbnailUrl} alt={`Affiche ou aperçu de ${film.title}`} loading="lazy" />
+                    <img src={film.thumbnailUrl} alt={`Visuel de ${film.title}`} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} />
                     <span className="free-film-play" aria-hidden="true">▶</span>
                     <span className="free-film-badge">{licenseLabel(film.licenseUrl)}</span>
                   </button>
@@ -180,8 +183,8 @@ export default function FreeMoviesPage() {
             </div>
             <div className="free-catalog-pagination">
               <button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)}>← Précédent</button>
-              <span>Page {page}</span>
-              <button type="button" disabled={page * 36 >= totalResults} onClick={() => setPage((value) => value + 1)}>Suivant →</button>
+              <span>Page {page} · {films.length} film(s) affiché(s)</span>
+              <button type="button" disabled={!hasMore} onClick={() => setPage((value) => value + 1)}>Suivant →</button>
             </div>
           </>
         )}
