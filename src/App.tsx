@@ -19,6 +19,7 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import SearchPage from "./pages/SearchPage";
 import PersonalLibraryPage from "./pages/PersonalLibraryPage";
 import FreeMoviesPage from "./pages/FreeMoviesPage";
+import CineAssistantPage from "./pages/CineAssistantPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/films" element={<FilmsPage />} />
         <Route path="/films-gratuits" element={<FreeMoviesPage />} />
+        <Route path="/assistant-cinema" element={<CineAssistantPage />} />
         <Route path="/film/:id" element={<FilmDetailPage />} />
         <Route path="/series" element={<SeriesPage />} />
         <Route path="/series/:id" element={<SeriesPage />} />
