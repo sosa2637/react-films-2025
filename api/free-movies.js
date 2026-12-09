@@ -133,9 +133,11 @@ export default async function handler(req, res) {
     const films = verifiedItems.filter(Boolean);
     return res.status(200).json({
       films,
-      totalResults: payload.response?.numFound || films.length,
+      totalResults: films.length,
+      archiveMatches: payload.response?.numFound || 0,
       page,
       pageSize: 48,
+      hasMore: docs.length === 48,
       source: "Internet Archive",
       notice: "Licence déclarée par le déposant ; vérifiez la fiche originale avant toute réutilisation.",
     });
