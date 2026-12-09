@@ -6,6 +6,7 @@ import { useAuth } from "../contexts/AuthContext";
 const links = [
   { to: "/films", label: "Films" },
   { to: "/films-gratuits", label: "Films gratuits" },
+  { to: "/assistant-cinema", label: "Assistant cinéma" },
   { to: "/ma-bobine", label: "Ma Bobine" },
   { to: "/series", label: "Séries" },
   { to: "/actors", label: "Acteurs" },
