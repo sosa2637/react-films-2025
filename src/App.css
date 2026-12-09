@@ -2098,3 +2098,49 @@ html{scroll-behavior:smooth}button:focus-visible,a:focus-visible,input:focus-vis
 .header-logout{padding:9px 11px;border:1px solid rgba(231,189,98,.32);border-radius:8px;background:transparent;color:#e7bd62;font-size:11px;font-weight:750;cursor:pointer}
 .header-logout:hover{background:rgba(231,189,98,.1)}
 @media(max-width:980px){.mobile-menu-actions{align-items:flex-start;flex-direction:column;gap:12px}.mobile-menu-actions .header-logout{min-height:40px}}
+
+
+/* LA BOBINE 2.0 — assistant cinéma */
+.cine-assistant-page{width:100%;min-height:70vh;padding-bottom:70px;color:#f5f5f2}
+.cine-assistant-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(58px,8vw,104px) max(22px,calc((100vw - 1120px)/2)) 58px;background:radial-gradient(ellipse at 78% 18%,rgba(231,189,98,.2),transparent 32%),radial-gradient(ellipse at 12% 90%,rgba(93,111,160,.15),transparent 38%),linear-gradient(125deg,#1a202b,#090d14 72%)}
+.cine-assistant-kicker{display:inline-block;color:#e7bd62;font-size:10px;font-weight:850;letter-spacing:.2em}
+.cine-assistant-hero h1{margin:20px 0 15px;color:#fff;font-size:clamp(2.8rem,7vw,5.6rem);font-weight:850;line-height:.99;letter-spacing:-.065em}
+.cine-assistant-hero h1 em{color:#e7bd62;font-style:normal}
+.cine-assistant-hero>p{max-width:660px;color:#aab2bf;font-size:15px;line-height:1.8}
+.cine-assistant-form{display:flex;gap:9px;width:min(760px,100%);margin-top:30px;padding:7px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px)}
+.cine-assistant-form input{flex:1;min-width:0;padding:13px 14px;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:13px}
+.cine-assistant-form input::placeholder{color:#858e9c}
+.cine-assistant-form button{flex:0 0 auto;padding:13px 18px;border:0;border-radius:8px;background:linear-gradient(135deg,#f0ce7d,#d9a943);color:#17130a;font-size:12px;font-weight:850;cursor:pointer}
+.cine-assistant-form button:disabled{opacity:.6;cursor:wait}
+.cine-suggestions{display:flex;flex-wrap:wrap;gap:8px;max-width:850px;margin-top:15px}
+.cine-suggestions button{padding:9px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.04);color:#c2c8d0;font-size:10px;cursor:pointer}
+.cine-suggestions button:hover{border-color:rgba(231,189,98,.5);color:#f0cf83}
+.cine-taste-note{max-width:760px;margin-top:23px;padding:13px 15px;border-left:2px solid #e7bd62;background:rgba(231,189,98,.06)}
+.cine-taste-note span{color:#e7bd62;font-size:9px;font-weight:850;letter-spacing:.15em}
+.cine-taste-note p{margin:5px 0 0;color:#b7bfca;font-size:12px}
+.cine-assistant-results{width:min(1120px,calc(100% - 40px));margin:0 auto;padding-top:48px}
+.cine-assistant-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
+.cine-assistant-heading h2{margin:8px 0 0;color:#fff;font-size:clamp(1.7rem,3vw,2.3rem)}
+.cine-assistant-heading>span{color:#a4acb8;font-size:11px}
+.cine-assistant-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.cine-assistant-how article{min-height:180px;padding:24px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,#191f29,#10141b)}
+.cine-assistant-how article>strong{color:#e7bd62;font-size:12px;letter-spacing:.1em}
+.cine-assistant-how h3{margin:22px 0 8px;color:#fff;font-size:17px}
+.cine-assistant-how p{margin:0;color:#9da6b3;font-size:12px;line-height:1.75}
+.cine-assistant-state{display:grid;min-height:190px;place-items:center;padding:25px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;color:#b5bdc8;text-align:center}
+.cine-assistant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.cine-result-card{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;overflow:hidden;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:linear-gradient(145deg,#191f29,#10141b)}
+.cine-result-poster{position:relative;align-self:start;overflow:hidden;aspect-ratio:2/3;padding:0;border:0;border-radius:8px;background:#252d39;cursor:pointer}
+.cine-result-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.cine-result-poster:hover img{transform:scale(1.05)}
+.cine-result-poster>span:first-child:not(.cine-result-open){display:grid;height:100%;place-items:center;color:#e7bd62;font-size:25px}
+.cine-result-open{position:absolute;inset:auto 0 0;padding:9px 4px;background:rgba(0,0,0,.78);color:#f0cf83;font-size:9px;font-weight:800}
+.cine-result-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.cine-result-meta{display:flex;flex-wrap:wrap;gap:10px;color:#e7bd62;font-size:9px;font-weight:800;letter-spacing:.08em}
+.cine-result-copy h3{margin:9px 0;color:#fff;font-size:14px;line-height:1.35}
+.cine-result-copy>p{display:-webkit-box;overflow:hidden;margin:0 0 10px;color:#9da6b3;font-size:10px;line-height:1.65;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.cine-result-copy .media-actions{margin-top:auto}
+.cine-assistant-disclaimer{margin:24px 0 0;color:#77818e;font-size:10px;line-height:1.7}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:980px){.cine-assistant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.cine-assistant-hero{padding:52px 20px 42px}.cine-assistant-form{flex-direction:column}.cine-assistant-form button{min-height:44px}.cine-assistant-results{width:calc(100% - 28px);padding-top:35px}.cine-assistant-how,.cine-assistant-grid{grid-template-columns:1fr}.cine-assistant-how article{min-height:0}.cine-assistant-heading{align-items:flex-start;flex-direction:column}.cine-result-card{grid-template-columns:104px minmax(0,1fr)}}
